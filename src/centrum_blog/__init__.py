@@ -115,7 +115,7 @@ def read(article_id: str):
             author_metadata = json.load(f)
 
         body = ""
-        markdown = mistune.create_markdown(renderer=renderer(article_id))
+        markdown = mistune.create_markdown(renderer=renderer(article_id), plugins=["table"])
         content_file = Path(str(metadata["article_path"])) / "content.md"
         with content_file.open() as f:
             body = markdown(f.read())
